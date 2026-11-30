@@ -23,8 +23,23 @@ import TrackPageView from "@/components/TrackPageView";
 import { insightArticles, type InsightArticle } from "@/data/insights";
 import { siteConfig } from "@/data/site";
 
-interface Props {
+type Props = {
   params: Promise<{ slug: string }>;
+};
+
+function getOfficialSourceLabel(url: string): string {
+  try {
+    const hostname = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+    if (hostname.endsWith("canada.ca")) return "Official IRCC Source (Canada.ca)";
+    if (hostname.endsWith("gov.uk")) return "Official UK Source (GOV.UK)";
+    if (hostname.endsWith("gov.pl")) return "Official Poland Source (GOV.PL)";
+    if (hostname.endsWith("migracija.lt")) return "Official Lithuania Source (Migracija.lt)";
+    if (hostname.endsWith("make-it-in-germany.com")) return "Official Germany Source";
+    if (hostname.endsWith("europa.eu")) return "Official EU Source (Europa.eu)";
+    return `Official Source (${hostname})`;
+  } catch {
+    return "Official Government Source";
+  }
 }
 
 export async function generateStaticParams() {
@@ -215,7 +230,7 @@ export default async function InsightArticlePage({ params }: Props) {
                       className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-900 transition hover:bg-emerald-100"
                     >
                       <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
-                      <span>Official IRCC Source (Canada.ca)</span>
+                      <span>{getOfficialSourceLabel(article.officialSourceUrl)}</span>
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
