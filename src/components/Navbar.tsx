@@ -155,7 +155,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="focus-ring group flex items-center gap-3 rounded-xl"
+            className="focus-ring group flex items-center rounded-xl"
             aria-label="KIA-Start Up Consult home"
           >
             <Image
@@ -163,17 +163,9 @@ export default function Navbar() {
               alt="KIA-Start Up Consult"
               width={168}
               height={70}
-              className="h-9 w-auto transition-transform group-hover:scale-105 sm:h-10"
+              className="h-10 w-auto transition-transform group-hover:scale-105 sm:h-11"
               priority
             />
-            <div className="hidden border-l border-line pl-3 xl:block">
-              <span className="block text-[11px] font-extrabold uppercase tracking-wider text-ink">
-                KIA-Start Up Consult
-              </span>
-              <span className="block text-[10px] font-medium text-charcoal-soft">
-                Global Careers, Study &amp; Travel
-              </span>
-            </div>
           </Link>
 
           {/* Desktop Navigation Links */}
