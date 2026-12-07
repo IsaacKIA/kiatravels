@@ -164,6 +164,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/track" className="focus-ring hover:text-amber-400 font-semibold transition-colors text-emerald-400">
+                  Track Application Status
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="focus-ring hover:text-white transition-colors">
                   Contact
                 </Link>

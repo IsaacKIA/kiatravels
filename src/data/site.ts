@@ -87,6 +87,7 @@ export const servicesMenu = {
 };
 
 export const aboutMenu: NavLink[] = [
+  { label: "Track Application Status", href: "/track" },
   { label: "Who We Are", href: "/about" },
   { label: "Employer & Agency Partners", href: "/partners" },
   { label: "Our Approach", href: "/about#approach" },

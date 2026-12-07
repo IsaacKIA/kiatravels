@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import {
   CheckCircle2,
   Wrench,
@@ -51,11 +51,25 @@ export default function TalentRegistrySection() {
   const [qualification, setQualification] = useState(qualificationTiers[1]);
   const [passportStatus, setPassportStatus] = useState(passportStatuses[0]);
   const [corridor, setCorridor] = useState(targetCorridors[0]);
+  const [referralAgentCode, setReferralAgentCode] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [referenceId, setReferenceId] = useState<string | null>(null);
   const [waLink, setWaLink] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const refParam = new URLSearchParams(window.location.search).get("ref");
+      if (refParam) {
+        setReferralAgentCode(refParam);
+        sessionStorage.setItem("kia_referral_agent_code", refParam);
+      } else {
+        const stored = sessionStorage.getItem("kia_referral_agent_code");
+        if (stored) setReferralAgentCode(stored);
+      }
+    } catch {}
+  }, []);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -73,6 +87,7 @@ export default function TalentRegistrySection() {
       Qualification: qualification,
       Passport_Status: passportStatus,
       Preferred_Corridor: corridor,
+      ...(referralAgentCode.trim() ? { referral_agent_code: referralAgentCode.trim() } : {}),
     };
 
     let refId = `KIA-${Date.now().toString(36).toUpperCase()}`;

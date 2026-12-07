@@ -19,6 +19,9 @@ export default function ContactForm() {
   const searchParams = useSearchParams();
   const requestedService = searchParams.get("service");
   const requestedJobSlug = searchParams.get("job");
+  const requestedCountry = searchParams.get("country");
+  const requestedJobRef = searchParams.get("jobRef");
+  const requestedAgentRef = searchParams.get("ref");
 
   const matchedJob = requestedJobSlug
     ? jobs.find((j) => j.slug === requestedJobSlug)
@@ -28,16 +31,23 @@ export default function ContactForm() {
     ? "work-abroad"
     : requestedService && isServiceKey(requestedService)
       ? requestedService
-      : "general";
+      : requestedJobRef?.toUpperCase().startsWith("JOB-")
+        ? "work-abroad"
+        : "general";
 
   const [service, setService] = useState<ContactServiceKey>(initialService);
   const [fullName, setFullName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [referralAgentCode, setReferralAgentCode] = useState(requestedAgentRef ?? "");
   const [extra, setExtra] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
     if (matchedJob) {
       initial.country = matchedJob.country;
       initial.sector = `${matchedJob.title} (${matchedJob.sector})`;
+      if (matchedJob.referenceCode) initial.target_opportunity_ref = matchedJob.referenceCode;
+    } else {
+      if (requestedCountry) initial.country = requestedCountry;
+      if (requestedJobRef) initial.target_opportunity_ref = requestedJobRef;
     }
     return initial;
   });
@@ -50,19 +60,40 @@ export default function ContactForm() {
   const [mailtoLink, setMailtoLink] = useState<string | null>(null);
   const [startedTracking, setStartedTracking] = useState(false);
 
-  // Sync URL query changes if user navigates cleanly
+  // Sync URL query changes & capture ?ref= agent code across session
   useEffect(() => {
+    if (requestedAgentRef) {
+      setReferralAgentCode(requestedAgentRef);
+      try {
+        sessionStorage.setItem("kia_referral_agent_code", requestedAgentRef);
+      } catch {}
+    } else {
+      try {
+        const stored = sessionStorage.getItem("kia_referral_agent_code");
+        if (stored) setReferralAgentCode(stored);
+      } catch {}
+    }
     if (matchedJob) {
       setService("work-abroad");
       setExtra((prev) => ({
         ...prev,
         country: matchedJob.country,
         sector: `${matchedJob.title} (${matchedJob.sector})`,
+        ...(matchedJob.referenceCode ? { target_opportunity_ref: matchedJob.referenceCode } : {}),
       }));
-    } else if (requestedService && isServiceKey(requestedService)) {
-      setService(requestedService);
+    } else {
+      if (requestedService && isServiceKey(requestedService)) {
+        setService(requestedService);
+      }
+      if (requestedCountry || requestedJobRef) {
+        setExtra((prev) => ({
+          ...prev,
+          ...(requestedCountry ? { country: requestedCountry } : {}),
+          ...(requestedJobRef ? { target_opportunity_ref: requestedJobRef } : {}),
+        }));
+      }
     }
-  }, [matchedJob, requestedService]);
+  }, [matchedJob, requestedService, requestedCountry, requestedJobRef, requestedAgentRef]);
 
   const fields = contactFieldsByService[service];
 
@@ -111,7 +142,10 @@ export default function ContactForm() {
           whatsapp,
           email: extra.email,
           service,
-          details: extra,
+          details: {
+            ...extra,
+            ...(referralAgentCode.trim() ? { referral_agent_code: referralAgentCode.trim() } : {}),
+          },
           website,
         }),
       });

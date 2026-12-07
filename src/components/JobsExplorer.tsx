@@ -5,10 +5,10 @@ import { useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import JobCard from "@/components/JobCard";
 import EmptyState from "@/components/EmptyState";
-import { jobs, jobSectors } from "@/data/jobs";
+import { jobs as defaultJobs, jobSectors, type Job } from "@/data/jobs";
 import { buildWhatsAppLink } from "@/data/site";
 
-export default function JobsExplorer() {
+export default function JobsExplorer({ jobs = defaultJobs }: { jobs?: Job[] }) {
   const searchParams = useSearchParams();
   const initialSector = searchParams.get("sector") ?? "all";
   const initialCountry = searchParams.get("country") ?? "all";
@@ -25,13 +25,13 @@ export default function JobsExplorer() {
       }
     });
     return Array.from(map.entries()).map(([country, flag]) => ({ country, flag }));
-  }, []);
+  }, [jobs]);
 
   const availableSectors = useMemo(() => {
     const set = new Set<string>(jobSectors);
     jobs.forEach((job) => set.add(job.sector));
     return Array.from(set);
-  }, []);
+  }, [jobs]);
 
   const filteredJobs = useMemo(() => {
     return jobs.filter((job) => {
@@ -61,7 +61,7 @@ export default function JobsExplorer() {
       }
       return true;
     });
-  }, [selectedCountry, selectedSector, query]);
+  }, [jobs, selectedCountry, selectedSector, query]);
 
   const hasFilters = selectedCountry !== "all" || selectedSector !== "all" || query.trim() !== "";
 

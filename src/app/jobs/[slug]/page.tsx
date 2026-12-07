@@ -22,7 +22,10 @@ import {
   jobStatusLabels,
   jobStatusStyles,
 } from "@/data/jobs";
+import { getAllJobs, getJobBySlug } from "@/lib/kia-isms";
 import { siteConfig, buildWhatsAppLink } from "@/data/site";
+
+export const revalidate = 300;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -34,7 +37,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const job = jobs.find((j) => j.slug === slug);
+  const job = await getJobBySlug(slug);
   if (!job) {
     return { title: "Job Opportunity Not Found" };
   }
@@ -75,10 +78,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function JobDetailPage({ params }: Props) {
   const { slug } = await params;
-  const job = jobs.find((j) => j.slug === slug);
+  const job = await getJobBySlug(slug);
   if (!job) notFound();
 
-  const relatedJobs = jobs
+  const { jobs: allJobs } = await getAllJobs();
+  const relatedJobs = allJobs
     .filter((j) => j.slug !== job.slug && j.status === "open")
     .slice(0, 3);
 
@@ -378,7 +382,7 @@ export default async function JobDetailPage({ params }: Props) {
 
               <div className="mt-6 space-y-3">
                 <Link
-                  href={`/contact?job=${job.slug}`}
+                  href={`/contact?service=work-abroad&job=${job.slug}&country=${encodeURIComponent(job.country)}${job.referenceCode ? `&jobRef=${encodeURIComponent(job.referenceCode)}` : ""}`}
                   className="focus-ring flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-4 text-sm font-bold text-slate-950 shadow-lg transition-all hover:scale-[1.01] hover:bg-amber-300"
                 >
                   <span>Complete Online Application</span>

@@ -6,8 +6,10 @@ import PageHero from "@/components/PageHero";
 import TrackPageView from "@/components/TrackPageView";
 import JobsExplorer from "@/components/JobsExplorer";
 import TalentRegistrySection from "@/components/TalentRegistrySection";
-import { jobs } from "@/data/jobs";
+import { getAllJobs } from "@/lib/kia-isms";
 import { siteConfig, buildWhatsAppLink } from "@/data/site";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "International Job Opportunities | Work Abroad from Ghana",
@@ -35,56 +37,57 @@ export const metadata: Metadata = {
 
 const siteUrl = "https://travels.kiastartupconsult.com";
 
-const jobsJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "International Job Opportunities — KIA-Start Up Consult",
-  description:
-    "Verified overseas work opportunities for Ghanaians, including accommodation, flights, and confirmed placements.",
-  url: `${siteUrl}/jobs`,
-  numberOfItems: jobs.filter((j) => j.status === "open").length,
-  itemListElement: jobs
-    .filter((j) => j.status === "open")
-    .map((job, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "JobPosting",
-        "@id": `${siteUrl}/jobs#${job.slug}`,
-        title: job.title,
-        description: job.description ?? `Work placement opportunity in ${job.country}.`,
-        hiringOrganization: {
-          "@type": "Organization",
-          name: "KIA-Start Up Consult",
-          sameAs: siteUrl,
-        },
-        jobLocation: {
-          "@type": "Place",
-          address: {
-            "@type": "PostalAddress",
-            addressCountry: job.country,
+export default async function JobsPage() {
+  const { jobs: allJobs } = await getAllJobs();
+
+  const jobsJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "International Job Opportunities — KIA-Start Up Consult",
+    description:
+      "Verified overseas work opportunities for Ghanaians, including accommodation, flights, and confirmed placements.",
+    url: `${siteUrl}/jobs`,
+    numberOfItems: allJobs.filter((j) => j.status === "open").length,
+    itemListElement: allJobs
+      .filter((j) => j.status === "open")
+      .map((job, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "JobPosting",
+          "@id": `${siteUrl}/jobs#${job.slug}`,
+          title: job.title,
+          description: job.description ?? `Work placement opportunity in ${job.country}.`,
+          hiringOrganization: {
+            "@type": "Organization",
+            name: "KIA-Start Up Consult",
+            sameAs: siteUrl,
           },
+          jobLocation: {
+            "@type": "Place",
+            address: {
+              "@type": "PostalAddress",
+              addressCountry: job.country,
+            },
+          },
+          employmentType: job.type.toUpperCase().replace("-", "_"),
+          baseSalary: job.salary
+            ? {
+                "@type": "MonetaryAmount",
+                currency: job.salary.startsWith("EUR") ? "EUR" : job.salary.startsWith("AED") ? "AED" : job.salary.startsWith("SAR") ? "SAR" : "GHS",
+                value: {
+                  "@type": "QuantitativeValue",
+                  description: job.salary,
+                },
+              }
+            : undefined,
+          validThrough: job.applicationDeadline ?? undefined,
+          jobBenefits: job.benefits?.join(", "),
+          qualifications: job.requirements?.join(", "),
         },
-        employmentType: job.type.toUpperCase().replace("-", "_"),
-        baseSalary: job.salary
-          ? {
-              "@type": "MonetaryAmount",
-              currency: job.salary.startsWith("EUR") ? "EUR" : "GHS",
-              value: {
-                "@type": "QuantitativeValue",
-                description: job.salary,
-              },
-            }
-          : undefined,
-        validThrough: job.applicationDeadline ?? undefined,
-        jobBenefits: job.benefits?.join(", "),
-        qualifications: job.requirements?.join(", "),
-      },
-    })),
-};
+      })),
+  };
 
-
-export default function JobsPage() {
   return (
     <>
       <script
@@ -114,7 +117,7 @@ export default function JobsPage() {
           </div>
         }
       >
-        <JobsExplorer />
+        <JobsExplorer jobs={allJobs} />
       </Suspense>
 
       {/* Global Talent & Trade Registry Intake */}

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
 import { siteConfig } from "@/data/site";
+import { KIA_ISMS_BASE_URL } from "@/lib/kia-isms";
 
 export type EnquiryPayload = {
   type: "contact" | "b2b-partnership" | "job-application" | "talent-registry" | "flight-booking";
@@ -54,7 +55,7 @@ function sanitizeText(input: unknown, maxLength = 300): string {
 
 function isSameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
-  if (!origin) return true; // Same-origin fetch without explicit origin header
+  if (!origin) return true;
   const host = request.headers.get("host");
   try {
     const originUrl = new URL(origin);
@@ -64,6 +65,24 @@ function isSameOrigin(request: Request): boolean {
   } catch {
     return false;
   }
+}
+
+function mapServiceInterest(type: string, service: string): string {
+  const s = `${type} ${service}`.toLowerCase();
+  if (s.includes("study")) return "STUDY ABROAD";
+  if (s.includes("visa")) return "VISIT VISA";
+  if (s.includes("flight")) return "AIR TICKETING";
+  if (s.includes("work") || s.includes("job") || s.includes("talent")) return "WORK ABROAD";
+  if (s.includes("b2b")) return "B2B PARTNERSHIP";
+  return "GENERAL ENQUIRY";
+}
+
+function parseHasPassport(details: Record<string, string>): boolean | undefined {
+  const raw = (details.Passport_Status ?? details.has_passport ?? details.passport ?? "").toLowerCase();
+  if (!raw) return undefined;
+  if (raw.includes("ready") || raw === "yes" || raw === "true") return true;
+  if (raw.includes("preparing") || raw === "no" || raw === "false") return false;
+  return undefined;
 }
 
 export async function POST(request: Request) {
@@ -90,7 +109,7 @@ export async function POST(request: Request) {
 
     const body = (await request.json()) as Partial<EnquiryPayload>;
 
-    // 3. Server-Side Honeypot Check (silently drop automated bot submissions)
+    // 3. Server-Side Honeypot Check
     if (typeof body.website === "string" && body.website.trim().length > 0) {
       return NextResponse.json(
         {
@@ -119,7 +138,7 @@ export async function POST(request: Request) {
 
     const sanitizedDetails: Record<string, string> = {};
     if (body.details && typeof body.details === "object") {
-      for (const [k, v] of Object.entries(body.details).slice(0, 15)) {
+      for (const [k, v] of Object.entries(body.details).slice(0, 20)) {
         const cleanKey = sanitizeText(k, 60);
         const cleanVal = sanitizeText(v, 500);
         if (cleanKey && cleanVal) {
@@ -145,30 +164,97 @@ export async function POST(request: Request) {
     // 4. Structured server log (always captured in Vercel / cloud hosting logs)
     console.info("[KIA_LEAD_CAPTURED]", JSON.stringify(record));
 
-    // 5. Persist locally to .data/enquiries.jsonl when running on writable disk
+    // 5. Dual-write directly into KIA-ISMS CRM (/api/public/leads)
+    let crmLeadRef: string | undefined;
+    try {
+      const targetCountry =
+        sanitizedDetails.country ||
+        sanitizedDetails.destination ||
+        sanitizedDetails.Preferred_Corridor ||
+        undefined;
+      const targetOpportunityRef =
+        sanitizedDetails.target_opportunity_ref || sanitizedDetails.job_ref || undefined;
+      const educationLevel =
+        sanitizedDetails.Qualification ||
+        sanitizedDetails.education ||
+        sanitizedDetails.education_level ||
+        undefined;
+      const profession =
+        sanitizedDetails.Trade_Category ||
+        sanitizedDetails.sector ||
+        sanitizedDetails.profession ||
+        undefined;
+      const referralAgentCode =
+        sanitizedDetails.referral_agent_code || sanitizedDetails.ref || undefined;
+
+      const noteParts = Object.entries(sanitizedDetails)
+        .filter(([k]) => k !== "referral_agent_code" && k !== "target_opportunity_ref")
+        .map(([k, v]) => `${k}: ${v}`);
+      const messageNotes = `[Website Ref: ${referenceId}] ${noteParts.join(" | ")}`.slice(0, 1000);
+
+      const crmPayload = {
+        source: "travels.kiastartupconsult.com",
+        full_name: fullName,
+        phone: whatsapp,
+        email: email ?? undefined,
+        service_interest: mapServiceInterest(safeType, service),
+        target_country: targetCountry,
+        target_opportunity_ref: targetOpportunityRef,
+        education_level: educationLevel,
+        profession,
+        has_passport: parseHasPassport(sanitizedDetails),
+        referral_agent_code: referralAgentCode,
+        message_notes: messageNotes,
+      };
+
+      const crmHeaders: Record<string, string> = { "Content-Type": "application/json" };
+      if (process.env.KIA_ISMS_API_KEY) {
+        crmHeaders["X-KIA-API-KEY"] = process.env.KIA_ISMS_API_KEY;
+      }
+
+      const crmRes = await fetch(`${KIA_ISMS_BASE_URL}/api/public/leads`, {
+        method: "POST",
+        headers: crmHeaders,
+        body: JSON.stringify(crmPayload),
+        signal: AbortSignal.timeout(6000),
+      });
+
+      if (crmRes.ok) {
+        const crmData = (await crmRes.json().catch(() => null)) as {
+          lead_ref?: string;
+          reference_code?: string;
+          client_ref?: string;
+        } | null;
+        crmLeadRef = crmData?.lead_ref ?? crmData?.reference_code ?? crmData?.client_ref;
+      }
+    } catch {
+      // Never block user confirmation if CRM is temporarily unreachable
+    }
+
+    // 6. Persist locally to .data/enquiries.jsonl when running on writable disk
     try {
       const dataDir = path.join(process.cwd(), ".data");
       await fs.mkdir(dataDir, { recursive: true });
       await fs.appendFile(
         path.join(dataDir, "enquiries.jsonl"),
-        JSON.stringify(record) + "\n",
+        JSON.stringify({ ...record, crmLeadRef }) + "\n",
         "utf8"
       );
     } catch {
       // Serverless read-only filesystems skip local file append cleanly
     }
 
-    // 6. Optional Webhook forwarding (Google Sheets / Zapier / Make / Slack)
+    // 7. Optional Webhook forwarding
     const webhookUrl = process.env.LEAD_WEBHOOK_URL;
     if (webhookUrl) {
       await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(record),
+        body: JSON.stringify({ ...record, crmLeadRef }),
       }).catch(() => {});
     }
 
-    // 7. Optional Direct Email via Resend REST API (with strict HTML escaping)
+    // 8. Optional Direct Email via Resend REST API (with strict HTML escaping)
     const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
       const detailLines = Object.entries(record.details)
@@ -184,9 +270,9 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           from: "KIA Portal <onboarding@resend.dev>",
           to: [siteConfig.email],
-          subject: `[${record.referenceId}] New ${record.type.toUpperCase()} — ${record.fullName}`,
+          subject: `[${crmLeadRef ?? record.referenceId}] New ${record.type.toUpperCase()} — ${record.fullName}`,
           html: `
-            <h2>New Enquiry Captured (${escapeHtml(record.referenceId)})</h2>
+            <h2>New Enquiry Captured (${escapeHtml(crmLeadRef ?? record.referenceId)})</h2>
             <p><strong>Type:</strong> ${escapeHtml(record.type)}</p>
             <p><strong>Name:</strong> ${escapeHtml(record.fullName)}</p>
             <p><strong>Phone / WhatsApp:</strong> ${escapeHtml(record.whatsapp)}</p>
@@ -202,7 +288,8 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: true,
-        referenceId,
+        referenceId: crmLeadRef ?? referenceId,
+        crmSynced: Boolean(crmLeadRef),
         timestamp,
       },
       { headers: responseHeaders }

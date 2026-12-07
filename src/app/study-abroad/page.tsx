@@ -15,7 +15,10 @@ import TrackPageView from "@/components/TrackPageView";
 import DestinationCard from "@/components/DestinationCard";
 import StudyFundsCalculator from "@/components/StudyFundsCalculator";
 import { destinations } from "@/data/study-abroad";
+import { fetchKiaIsmCatalog } from "@/lib/kia-isms";
 import { buildWhatsAppLink } from "@/data/site";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Study Abroad from Ghana | UK, Canada, USA & Europe Admissions",
@@ -78,7 +81,10 @@ const studySteps = [
   },
 ];
 
-export default function StudyAbroadPage() {
+export default async function StudyAbroadPage() {
+  const catalog = await fetchKiaIsmCatalog();
+  const liveProgrammes = catalog?.study_programmes ?? [];
+
   return (
     <>
       <TrackPageView eventName="study_abroad_view" />
@@ -260,6 +266,72 @@ export default function StudyAbroadPage() {
           </div>
         </div>
       </section>
+
+      {/* Live Partner University Programmes (KIA-ISMS) */}
+      {liveProgrammes.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
+          <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                Live Partner University Intakes
+              </span>
+              <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
+                Featured Admissions &amp; Foundation Programmes
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {liveProgrammes.map((prog) => (
+              <div
+                key={prog.reference_code}
+                className="flex flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:border-amber-400 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-mono font-bold text-amber-950">
+                      {prog.reference_code}
+                    </span>
+                    <span className="font-bold text-emerald-700">{prog.country}{prog.city ? ` • ${prog.city}` : ""}</span>
+                  </div>
+                  <h3 className="mt-3 font-display text-lg font-bold text-ink">
+                    {prog.program_name}
+                  </h3>
+                  <p className="mt-1 text-xs font-semibold text-charcoal-soft">
+                    {prog.institution_name}
+                    {prog.qualification_level ? ` · ${prog.qualification_level}` : ""}
+                    {prog.duration ? ` (${prog.duration})` : ""}
+                  </p>
+                  <div className="mt-4 space-y-1.5 text-xs text-charcoal">
+                    {prog.field_of_study && (
+                      <p><strong>Field:</strong> {prog.field_of_study}</p>
+                    )}
+                    {prog.intake_period && (
+                      <p><strong>Intakes:</strong> {prog.intake_period}</p>
+                    )}
+                    {prog.entry_requirements && (
+                      <p><strong>Entry:</strong> {prog.entry_requirements}</p>
+                    )}
+                    {prog.scholarship_available && (
+                      <p className="font-semibold text-emerald-700">
+                        ✓ {prog.scholarship_details ?? "Scholarships available"}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <Link
+                  href={`/contact?service=study-abroad&country=${encodeURIComponent(prog.country)}&jobRef=${encodeURIComponent(prog.reference_code)}`}
+                  className="focus-ring mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-xs font-bold text-white transition hover:bg-charcoal"
+                >
+                  <span>Apply for {prog.reference_code}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Visual B2B University & Pathway Showcase */}
       <section className="bg-[#0b0f17] py-16 text-white sm:py-24">

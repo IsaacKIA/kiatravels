@@ -6,6 +6,7 @@ export type JobStatus = "open" | "upcoming" | "closed";
 
 export type Job = {
   slug: string;
+  referenceCode?: string;
   country: string;
   countryFlagEmoji: string;
   title: string;

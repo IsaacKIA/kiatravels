@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { insightArticles } from "@/data/insights";
-import { jobs } from "@/data/jobs";
+import { getAllJobs } from "@/lib/kia-isms";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://travels.kiastartupconsult.com";
   const now = new Date();
+  const { jobs } = await getAllJobs();
 
   const insightEntries: MetadataRoute.Sitemap = insightArticles.map((article) => ({
     url: `${baseUrl}/insights/${article.slug}`,
@@ -87,6 +88,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/partners`,
       lastModified: now,
       changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/track`,
+      lastModified: now,
+      changeFrequency: "weekly",
       priority: 0.9,
     },
     {
