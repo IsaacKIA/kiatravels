@@ -240,7 +240,17 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2 text-slate-400 leading-relaxed pt-1">
                 <MapPin className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
-                <span>{siteConfig.address}</span>
+                <div>
+                  <span className="block font-semibold text-slate-200">Accra Office:</span>
+                  <span>{siteConfig.addressAccra}</span>
+                </div>
+              </li>
+              <li className="flex items-start gap-2 text-slate-400 leading-relaxed">
+                <MapPin className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
+                <div>
+                  <span className="block font-semibold text-slate-200">Central Region HQ:</span>
+                  <span>{siteConfig.address}</span>
+                </div>
               </li>
             </ul>
           </div>

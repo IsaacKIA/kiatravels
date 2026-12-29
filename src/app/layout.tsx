@@ -117,6 +117,30 @@ const jsonLd = {
         addressRegion: "Central Region",
         addressCountry: "GH",
       },
+      location: [
+        {
+          "@type": "Place",
+          name: "KIA-Start Up Consult — Accra Office",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Sowutuom Last Stop, Opposite Star Oil",
+            addressLocality: "Accra",
+            addressRegion: "Greater Accra",
+            addressCountry: "GH",
+          },
+        },
+        {
+          "@type": "Place",
+          name: "KIA-Start Up Consult — Central Region Office",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Ajumako – Techiman Road, Adjacent DCE's Bungalow",
+            addressLocality: "Ajumako",
+            addressRegion: "Central Region",
+            addressCountry: "GH",
+          },
+        },
+      ],
       priceRange: "$$",
       openingHoursSpecification: [
         {

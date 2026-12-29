@@ -59,17 +59,31 @@ export default function ContactPage() {
 
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" aria-hidden />
-                <div>
-                  <p className="text-sm text-charcoal-soft">Office</p>
-                  <p className="text-ink">{siteConfig.address}</p>
-                  <a
-                    href={directionsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-ring mt-1 inline-block text-sm font-semibold text-gold-deep underline underline-offset-4"
-                  >
-                    Get directions
-                  </a>
+                <div className="space-y-3">
+                  <div>
+                    <p className="text-sm font-semibold text-charcoal-soft">Accra Office</p>
+                    <p className="text-ink">{siteConfig.addressAccra}</p>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.addressAccra)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="focus-ring mt-1 inline-block text-sm font-semibold text-gold-deep underline underline-offset-4"
+                    >
+                      Get Accra directions
+                    </a>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-charcoal-soft">Central Region HQ</p>
+                    <p className="text-ink">{siteConfig.address}</p>
+                    <a
+                      href={directionsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="focus-ring mt-1 inline-block text-sm font-semibold text-gold-deep underline underline-offset-4"
+                    >
+                      Get Ajumako directions
+                    </a>
+                  </div>
                 </div>
               </div>
 

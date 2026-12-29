@@ -41,7 +41,8 @@ export default function FinalCTA() {
             </h2>
 
             <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Visit us on Ajumako – Techiman Road, verify your active case file live on our{" "}
+              Visit us at our Accra office (Sowutuom Last Stop, Opposite Star Oil) or Central Region
+              HQ (Ajumako – Techiman Road), verify your active case file live on our{" "}
               <Link
                 href="/track"
                 className="font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
@@ -108,7 +109,11 @@ export default function FinalCTA() {
             <div className="mt-8 space-y-2.5 rounded-xl border border-white/8 bg-white/[0.03] p-4">
               <div className="flex items-start gap-2.5 text-xs text-slate-300">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-                <span>{siteConfig.address}</span>
+                <span>Accra: {siteConfig.addressAccra}</span>
+              </div>
+              <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+                <span>Central Region: {siteConfig.address}</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs text-slate-300">
                 <Phone className="h-3.5 w-3.5 shrink-0 text-amber-400" />

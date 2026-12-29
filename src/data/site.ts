@@ -11,6 +11,7 @@ export const siteConfig = {
   whatsappNumber: "233241332246", // used for wa.me links, no + or spaces
   email: "info@kiastartupconsult.com",
   address: "Ajumako – Techiman Road, Adjacent DCE's Bungalow, Central Region, Ghana",
+  addressAccra: "Sowutuom Last Stop, Opposite Star Oil, Accra, Ghana",
   businessHours: "Monday – Saturday: 8:00 AM – 6:00 PM (GMT)",
   siteUrl: "https://travels.kiastartupconsult.com",
 };

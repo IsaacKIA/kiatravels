@@ -247,7 +247,11 @@ export default function AboutPage() {
               <div className="flex flex-wrap gap-4 pt-2 text-xs text-slate-300">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  {siteConfig.address}
+                  Accra: {siteConfig.addressAccra}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  Central Region: {siteConfig.address}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Globe2 className="h-4 w-4 text-amber-400" />

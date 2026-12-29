@@ -268,8 +268,9 @@ export default function PartnersPage() {
                   <div className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                     <div>
-                      <p className="font-bold text-white">Ghana Headquarters</p>
-                      <p className="mt-0.5 text-slate-300">{siteConfig.address}</p>
+                      <p className="font-bold text-white">Ghana Offices</p>
+                      <p className="mt-0.5 text-slate-300">Accra: {siteConfig.addressAccra}</p>
+                      <p className="mt-1 text-slate-400">Central Region: {siteConfig.address}</p>
                     </div>
                   </div>
 
