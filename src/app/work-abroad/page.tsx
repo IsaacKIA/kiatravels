@@ -89,8 +89,43 @@ export default function WorkAbroadPage() {
   const openJobs = jobs.filter((job) => job.status === "open");
   const topJobs = openJobs.slice(0, 6);
 
+  const workFaqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How can Ghanaians apply for work abroad in Europe and the GCC?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Ghanaians can browse active European (Germany, Poland, Lithuania, Czech Republic, Portugal, Serbia, Hungary, Finland, Latvia) and GCC (UAE, Saudi Arabia) roles at KIA-Start Up Consult (/jobs), pass passport and trade document verification, and complete employer work-permit and embassy Type-D or residence visa filing.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does KIA-Start Up Consult guarantee visas or employment?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. Employment contracts are issued by verified foreign employers and final visa decisions rest solely with sovereign embassies. KIA-Start Up Consult provides verified job matching, document auditing, and transparent application support.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How long do European and Dubai work permits take from Ghana?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "GCC (Dubai/UAE) deployments typically take 2 to 4 weeks after medical and documentation clearance, while European National Type-D work permits typically take 1 to 3 months depending on the host country's labor office and embassy processing schedule.",
+        },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(workFaqJsonLd) }}
+      />
       <TrackPageView eventName="work_abroad_view" />
 
       <PageHero

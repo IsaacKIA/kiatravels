@@ -85,8 +85,43 @@ export default async function StudyAbroadPage() {
   const catalog = await fetchKiaIsmCatalog();
   const liveProgrammes = catalog?.study_programmes ?? [];
 
+  const studyFaqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How much proof of funds is required for a UK Student visa from Ghana?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "UKVI requires applicants to show remaining first-year tuition plus 9 months of living maintenance funds held consecutively for at least 28 days in an eligible bank account before applying. Exact statutory rates are published on GOV.UK and can be estimated using the Study Funds Calculator on /study-abroad.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can Ghanaian students work after graduating in the UK or Canada?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Under current rules, eligible UK degree graduates can apply for the Graduate visa route (18 months to 2 years for bachelor's/master's, 3 years for PhDs), while eligible Canadian graduates can apply for a Post-Graduation Work Permit (PGWP) of up to 3 years.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can I study abroad from Ghana with WASSCE or HND qualifications?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Many accredited partner universities in the UK, Canada, and Europe accept WASSCE for foundation or undergraduate entry (often with English waivers for strong WASSCE English grades) and HND/Bachelor's degrees for top-up or postgraduate admission.",
+        },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(studyFaqJsonLd) }}
+      />
       <TrackPageView eventName="study_abroad_view" />
 
       <PageHero
