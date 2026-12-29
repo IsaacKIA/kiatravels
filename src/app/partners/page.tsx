@@ -129,7 +129,7 @@ export default function PartnersPage() {
 
             {/* Right Column (6 cols): Visual Video + 3-Photo Bento Collage */}
             <div className="grid grid-cols-12 gap-3 lg:col-span-6">
-              {/* Top Wide Live Video Card */}
+              {/* Top Wide Visual Card (lightweight AVIF/WebP image instead of 13.6MB autoplay video) */}
               <div className="relative col-span-12 h-56 overflow-hidden rounded-3xl border border-white/15 bg-slate-900 shadow-2xl">
                 <Image
                   src="/images/Travel abroad.png"
@@ -137,16 +137,6 @@ export default function PartnersPage() {
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
-                />
-                <video
-                  src="/video/travel abroad.mp4"
-                  poster="/images/Travel abroad.png"
-                  preload="metadata"
-                  muted
-                  loop
-                  playsInline
-                  autoPlay
-                  className="relative z-10 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#0b0f17]/90 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-5 right-5 z-30 flex items-center justify-between text-white">

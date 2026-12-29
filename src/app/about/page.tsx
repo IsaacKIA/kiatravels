@@ -87,16 +87,6 @@ export default function AboutPage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <video
-                  src="/video/travel abroad.mp4"
-                  poster="/images/Travel abroad.png"
-                  preload="metadata"
-                  muted
-                  loop
-                  playsInline
-                  autoPlay
-                  className="relative z-10 h-full w-full object-cover"
-                />
                 <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/25 to-transparent" />
                 <div className="absolute bottom-4 left-6 right-6 z-30 text-white">
                   <span className="rounded-full bg-amber-400 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-950">

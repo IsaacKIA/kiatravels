@@ -144,12 +144,9 @@ export default async function StudyAbroadPage() {
               <video
                 src="/video/study abroad.mp4"
                 poster="/images/Study Abroad.png"
-                preload="metadata"
+                preload="none"
                 controls
-                muted
-                loop
                 playsInline
-                autoPlay
                 className="h-full w-full object-cover"
               />
             </div>
