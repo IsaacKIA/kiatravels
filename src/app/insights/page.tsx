@@ -213,7 +213,7 @@ export default function InsightsPage() {
           {/* Bottom Consultation Banner */}
           <div className="rounded-3xl bg-gradient-to-r from-ink via-slate-900 to-amber-950 p-8 sm:p-12 text-center text-white shadow-2xl">
             <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Need personalized advice for your journey?
+              Want a 1-on-1 review of your case?
             </h3>
             <p className="mx-auto mt-3 max-w-2xl text-xs sm:text-sm text-slate-300 leading-relaxed">
               Every applicant&apos;s background, work history, and financial situation is unique. Speak directly with a verified consultant at our Techiman office or over WhatsApp.

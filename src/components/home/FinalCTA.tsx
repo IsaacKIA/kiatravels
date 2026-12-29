@@ -30,45 +30,29 @@ export default function FinalCTA() {
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-          {/* Left — Distinct European Work Placement Story + B2B Highlight */}
+          {/* Left — Direct Office Verification & B2B Highlight */}
           <div>
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-400">
-              <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-              Verified Placement Spotlight
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-400">
+              In-Person &amp; Online Verification
             </div>
 
-            <div className="relative">
-              <Quote className="absolute -top-2 -left-2 h-8 w-8 fill-amber-400/20 text-amber-400/20" />
-              <blockquote className="pl-6 font-display text-xl leading-relaxed text-slate-200 sm:text-2xl">
-                &ldquo;From my police clearance and trade verification in Ghana to my Lithuanian
-                work permit, accommodation, and flight ticket—KIA-Start Up Consult handled every
-                stage transparently. I arrived in Vilnius with a confirmed contract and zero
-                surprises.&rdquo;
-              </blockquote>
-            </div>
+            <h2 className="font-display text-2xl leading-snug font-bold text-white sm:text-3xl">
+              Speak directly with our Ghana &amp; UK desks before paying anything.
+            </h2>
 
-            <div className="mt-8 flex items-center gap-4 pl-6">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white ring-2 ring-emerald-400/30">
-                KM
-              </div>
-              <div>
-                <p className="font-semibold text-white">Kofi Mensah</p>
-                <p className="text-sm text-slate-400">
-                  Logistics &amp; Warehouse Specialist — Vilnius, Lithuania 🇱🇹
-                </p>
-                <div className="mt-1 flex items-center gap-0.5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
-                  ))}
-                  <span className="ml-1.5 text-[11px] text-slate-500">
-                    Europe Work &amp; Mobility Package
-                  </span>
-                </div>
-              </div>
-            </div>
+            <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Visit us on Ajumako – Techiman Road, verify your active case file live on our{" "}
+              <Link
+                href="/track"
+                className="font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
+              >
+                Client Status Portal
+              </Link>
+              , or request written scope and fee breakdowns before committing.
+            </p>
 
             {/* Institutional B2B Callout */}
-            <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-5 pl-6">
+            <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
                 <Building2 className="h-4 w-4" />
                 <span>For Employers, Universities &amp; Tour Operators</span>

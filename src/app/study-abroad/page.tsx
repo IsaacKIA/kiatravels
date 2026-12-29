@@ -126,8 +126,8 @@ export default async function StudyAbroadPage() {
 
       <PageHero
         kicker="Study Abroad & Post-Study Work"
-        title="World-class degrees. Built-in work permits."
-        description="Direct undergraduate and postgraduate admissions across the UK, Canada, USA, and Europe—with full financial proof-of-funds auditing and visa interview prep."
+        title="Accredited degrees. Clear post-study work routes."
+        description="Direct undergraduate and postgraduate admissions across the UK, Canada, USA, and Europe—with 28-day proof-of-funds checks and visa interview prep."
         primaryCta={{
           label: "Start My Study Application",
           href: buildWhatsAppLink("Hi, I'd like guidance on studying abroad."),

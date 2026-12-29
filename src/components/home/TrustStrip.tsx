@@ -1,15 +1,15 @@
 "use client";
 
 import { useCountUp, useScrollReveal } from "@/hooks/useScrollReveal";
-import { Globe2, Award, ShieldCheck, Users } from "lucide-react";
+import { Globe2, ShieldCheck, Layers, Building2 } from "lucide-react";
 
 const stats = [
   {
-    icon: Users,
-    value: 500,
-    suffix: "+",
-    label: "Applicants Guided",
-    sublabel: "Across Ghana & West Africa",
+    icon: Layers,
+    value: 3,
+    suffix: "",
+    label: "Specialized Divisions",
+    sublabel: "Work, Study & Travel / DMC",
     iconColor: "text-amber-700",
     iconBg: "bg-amber-50",
     ringColor: "ring-amber-200",
@@ -18,18 +18,18 @@ const stats = [
     icon: Globe2,
     value: 15,
     suffix: "+",
-    label: "Global Destinations",
-    sublabel: "UK, Canada, Europe, USA, UAE",
+    label: "Active Corridors",
+    sublabel: "UK, Canada, EU, USA & GCC",
     iconColor: "text-blue-700",
     iconBg: "bg-blue-50",
     ringColor: "ring-blue-200",
   },
   {
-    icon: Award,
-    value: 98,
-    suffix: "%",
-    label: "Guidance Accuracy",
-    sublabel: "Thorough documentation prep",
+    icon: Building2,
+    value: 2,
+    suffix: "",
+    label: "Advisory Desks",
+    sublabel: "Ghana HQ & UK Coordination",
     iconColor: "text-emerald-700",
     iconBg: "bg-emerald-50",
     ringColor: "ring-emerald-200",
@@ -38,7 +38,7 @@ const stats = [
     icon: ShieldCheck,
     value: 100,
     suffix: "%",
-    label: "Transparent Process",
+    label: "Written Agreements",
     sublabel: "No hidden fees, honest advice",
     iconColor: "text-violet-700",
     iconBg: "bg-violet-50",
@@ -64,7 +64,6 @@ export default function TrustStrip() {
       ref={sectionRef as React.RefObject<HTMLDivElement>}
       className="relative border-y border-line/80 bg-white/80 backdrop-blur-md overflow-hidden"
     >
-      {/* Subtle top-border gradient accent */}
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
 
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
@@ -94,7 +93,6 @@ export default function TrustStrip() {
         </div>
       </div>
 
-      {/* Subtle bottom-border gradient accent */}
       <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
     </div>
   );

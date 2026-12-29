@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | KIA-Start Up Consult",
   },
   description:
-    "KIA-Start Up Consult helps Ghanaians navigate work abroad, study abroad, visa assistance, flight booking, and international travel with practical, honest guidance.",
+    "KIA-Start Up Consult guides Ghanaians through overseas jobs, university study abroad, visa documentation, flight booking, and international travel with honest, practical advice.",
   keywords: [
     "Work Abroad Ghana",
     "Study Abroad Ghana",

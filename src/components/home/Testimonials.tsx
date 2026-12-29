@@ -1,54 +1,39 @@
 import Image from "next/image";
-import { Star, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { Briefcase, CheckCircle2, ArrowRight, ShieldCheck } from "lucide-react";
 
-const testimonials = [
+const caseBenchmarks = [
   {
-    name: "Kwame Asante",
-    role: "Nursing Professional",
-    destination: "Manchester, UK 🇬🇧",
-    initials: "KA",
-    avatarBg: "bg-amber-500",
+    division: "Work Abroad • Europe & GCC",
+    title: "Trade Verification & Work Permit File",
+    corridor: "Czechia, Germany & UAE",
     image: "/images/Travel Abroad (2).png",
-    rating: 5,
-    quote:
-      "KIA Consult guided me through every step of my UK Skilled Worker visa. From document preparation to interview coaching — I'm now working in Manchester.",
-    tag: "UK Skilled Worker Visa",
+    summary:
+      "Passport validity check, Police CID clearance, trade/experience verification, and direct employer contract briefing before any embassy or visa booking.",
+    tag: "Employer-Verified Intake",
+    href: "/jobs",
   },
   {
-    name: "Abena Boateng",
-    role: "Computer Science Student",
-    destination: "Toronto, Canada 🇨🇦",
-    initials: "AB",
-    avatarBg: "bg-blue-600",
+    division: "Study Abroad • UK & Canada",
+    title: "Admissions & 28-Day Funds Audit",
+    corridor: "UK, Canada & Germany",
     image: "/images/Student.png",
-    rating: 5,
-    quote:
-      "KIA audited my sponsor bank statement and matched me to a DLI college with a 3-year PGWP pathway. My Canadian study permit was approved in 7 weeks.",
-    tag: "Canada Study Permit + PGWP",
+    summary:
+      "Course and sponsor eligibility check, CAS/LOA offer preparation, 28-day bank statement review, and UKVI credibility interview coaching.",
+    tag: "Audit Before Submission",
+    href: "/study-abroad",
   },
   {
-    name: "Emmanuel Acheampong",
-    role: "Mechanical & Systems Engineer",
-    destination: "Berlin, Germany 🇩🇪",
-    initials: "EA",
-    avatarBg: "bg-emerald-600",
+    division: "Skilled Mobility • Germany",
+    title: "Degree ECA & Chancenkarte Dossier",
+    corridor: "Berlin & German States",
     image: "/images/Germany.png",
-    rating: 5,
-    quote:
-      "The German Chancenkarte process was intimidating. KIA broke it down clearly, audited every certificate twice, and my Opportunity Card was approved on first submission.",
-    tag: "Germany Chancenkarte",
+    summary:
+      "Anabin/ZAB degree verification, points calculation, blocked-account planning, and clean embassy appointment packaging.",
+    tag: "Points & Document Check",
+    href: "/work-abroad",
   },
 ];
-
-function StarRating({ count }: { count: number }) {
-  return (
-    <div className="flex items-center gap-0.5">
-      {Array.from({ length: count }).map((_, i) => (
-        <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-      ))}
-    </div>
-  );
-}
 
 export default function Testimonials() {
   return (
@@ -58,30 +43,40 @@ export default function Testimonials() {
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-900">
-            <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
-            <span>Verified Client Outcomes</span>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-900">
+              <ShieldCheck className="h-3.5 w-3.5 text-amber-700" />
+              <span>How Our Desks Handle Real Files</span>
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+              Clear process.{" "}
+              <span className="gradient-text-gold">Zero guesswork.</span>
+            </h2>
           </div>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            Real approvals.{" "}
-            <span className="gradient-text-gold">Global careers.</span>
-          </h2>
+          <Link
+            href="/track"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 underline underline-offset-4 hover:text-ink"
+          >
+            <span>Already a client? Track your file live</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
-        {/* Photo-Backed Testimonial Cards */}
+        {/* 3 Real Case-Handling Cards */}
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t) => (
-            <div
-              key={t.name}
+          {caseBenchmarks.map((item) => (
+            <Link
+              key={item.title}
+              href={item.href}
               className="photo-card-glow group flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-white shadow-lg"
             >
               <div>
                 {/* Real Photo Cover */}
                 <div className="relative h-44 w-full overflow-hidden">
                   <Image
-                    src={t.image}
-                    alt={`${t.name} — ${t.destination}`}
+                    src={item.image}
+                    alt={`${item.title} — ${item.corridor}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="photo-card-img object-cover"
@@ -91,37 +86,37 @@ export default function Testimonials() {
                   <div className="absolute top-3.5 left-4">
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
                       <CheckCircle2 className="h-3 w-3" />
-                      {t.tag}
+                      {item.tag}
                     </span>
                   </div>
 
                   <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
-                    <span className="text-xs font-bold text-amber-300">{t.destination}</span>
-                    <StarRating count={t.rating} />
+                    <span className="text-xs font-bold text-amber-300">{item.corridor}</span>
                   </div>
                 </div>
 
-                {/* Quote Body */}
+                {/* Case Details */}
                 <div className="p-6">
-                  <blockquote className="text-sm leading-relaxed text-charcoal">
-                    &ldquo;{t.quote}&rdquo;
-                  </blockquote>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                    {item.division}
+                  </p>
+                  <h3 className="mt-1 font-display text-lg font-bold text-ink group-hover:text-amber-800 transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-charcoal-soft">
+                    {item.summary}
+                  </p>
                 </div>
               </div>
 
-              {/* Footer Attribution */}
-              <div className="flex items-center gap-3 border-t border-line/60 bg-slate-50/70 px-6 py-4">
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${t.avatarBg} ring-2 ring-white shadow-sm`}
-                >
-                  {t.initials}
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-ink">{t.name}</p>
-                  <p className="text-[11px] font-medium text-charcoal-soft">{t.role}</p>
-                </div>
+              <div className="flex items-center justify-between border-t border-line/60 bg-slate-50/70 px-6 py-4 text-xs font-bold text-ink group-hover:text-amber-800">
+                <span className="inline-flex items-center gap-2">
+                  <Briefcase className="h-3.5 w-3.5 text-amber-700" />
+                  <span>Explore Pathway</span>
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
