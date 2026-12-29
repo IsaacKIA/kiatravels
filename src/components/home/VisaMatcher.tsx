@@ -254,8 +254,8 @@ export default function VisaMatcher() {
             Find your ideal international route in 3 steps.
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-base text-charcoal-soft">
-            Select three quick parameters below to generate a tailored regulatory and documentation
-            recommendation for your background.
+            Select your goal, destination, and timeline to see the exact documents and route
+            required for your background.
           </p>
         </div>
 

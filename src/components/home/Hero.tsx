@@ -130,7 +130,7 @@ export default function Hero() {
 
           <h1 className="mt-5 font-display text-[2.65rem] leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.8rem]">
             Global careers,{" "}
-            <span className="gradient-text-gold inline-block">world-class study</span> &amp;
+            <span className="gradient-text-gold inline-block">university study</span> &amp;
             travel.
           </h1>
 
@@ -226,9 +226,9 @@ export default function Hero() {
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-bold text-ink">98% Dossier Accuracy</p>
+                <p className="font-bold text-ink">Document-First Audits</p>
                 <p className="text-[11px] text-charcoal-soft">
-                  Verified Work, Study &amp; Visa Files
+                  Work, Study &amp; Visa Dossiers
                 </p>
               </div>
             </div>
@@ -238,9 +238,9 @@ export default function Hero() {
                 <CheckCircle2 className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-bold text-ink">500+ Placed &amp; Guided</p>
+                <p className="font-bold text-ink">Live Case Tracking</p>
                 <p className="text-[11px] text-charcoal-soft">
-                  Across Europe, GCC, UK &amp; North America
+                  Ghana HQ &amp; UK Desk
                 </p>
               </div>
             </div>
